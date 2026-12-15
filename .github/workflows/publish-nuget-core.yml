@@ -1,0 +1,25 @@
+name: Publish Evently Core
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "src/Evently.Core/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/pr-checker.yml
+
+  publish-nuget:
+    needs: [test]
+    uses: ./.github/workflows/publish-nuget.yml
+    permissions:
+      contents: read
+      id-token: write # the called workflow can only get permissions the caller grants
+    with:
+      project_path: "src/Evently.Core/Evently.Core.csproj"
+      nuget_user: "AjiboduEmmanuel"
