@@ -1,0 +1,25 @@
+name: Publish Evently Kafka
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "src/Evently.Kafka/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/pr-checker.yml
+
+  publish-nuget:
+    needs: [test]
+    uses: ./.github/workflows/publish-nuget.yml
+    permissions:
+      contents: read
+      id-token: write # the called workflow can only get permissions the caller grants
+    with:
+      project_path: "src/Evently.Kafka/Evently.Kafka.csproj"
+      nuget_user: "AjiboduEmmanuel"
